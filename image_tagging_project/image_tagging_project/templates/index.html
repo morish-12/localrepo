@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered image tagging system leveraging MobileNetV2 and CIFAR-10. Instantly classify uploaded images with top predictions.">
+    <title>Image Tagging AI | Instant Scene Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Image Tagging System</h1>
+            <p class="subtitle">Upload an image and get a predicted label instantly.</p>
+
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="alert">
+                  {% for message in messages %}
+                    <p>{{ message }}</p>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form">
+                <input type="file" name="file" accept=".png,.jpg,.jpeg,.webp" required>
+                <button type="submit">Predict</button>
+            </form>
+
+            {% if prediction %}
+            <div class="result">
+                <h2>Prediction: {{ prediction }}</h2>
+                <p>Confidence: {{ confidence }}</p>
+
+                {% if filename %}
+                <div class="image-preview">
+                    <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="Uploaded Image">
+                </div>
+                <p class="filename">File: {{ filename }}</p>
+                {% endif %}
+
+                {% if top3 %}
+                <h3>Top 3 Predictions</h3>
+                <ul>
+                    {% for label, score in top3 %}
+                        <li><span>{{ label }}</span><span>{{ "%.2f"|format(score * 100) }}%</span></li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
