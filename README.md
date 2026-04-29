@@ -27,6 +27,4 @@ This project provides an intuitive interface for image analysis and tagging. Use
 | **Backend** | Python |
 | **ML/AI** | Computer Vision / Image Recognition |
 
----
 
-## 📁 Project Structure
